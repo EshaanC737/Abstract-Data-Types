@@ -1,0 +1,74 @@
+print("welcome to the abstract data type simulator")
+hpointstack = 1
+hpointq = 1
+tpoint1 = 1
+
+maxcount = int(input("How many numbers do you want in your array: "))
+arr = [None] * maxcount
+print("Your array has a length of", maxcount)
+
+
+confirm = False
+while confirm == False:
+    choice = int(input("Enter 1 for a stack, 2 for a queue: "))
+    if choice == 1 or choice == 2:
+        confirm = True
+    else:
+        print("Invalid input")
+
+
+running = True
+while running == True:
+    print("\n1. Push Data\n2. Pull Data\n3. Amount of data in ADT\n4. Exit")
+    choice2 = int(input("Enter your choice: "))
+
+    if choice2 == 4:
+        print("Exiting...")
+        running = False
+
+    elif choice2 == 1: 
+        data = int(input("Enter the data you wish to push: "))
+
+        if choice == 1:  
+            if hpointstack == maxcount + 1:
+                print("Your stack is full")
+            else:
+                arr[hpointstack - 1] = data
+                hpointstack += 1
+                print(data, "has been added to position", hpointstack - 1)
+
+        else:  
+            if tpoint1 == maxcount + 1:
+                print("Your queue is full")
+            else:
+                arr[tpoint1 - 1] = data
+                tpoint1 += 1
+                print(data, "has been added to position", tpoint1 - 1)
+
+    elif choice2 == 2:  
+        if choice == 1:  
+            if hpointstack == 1:
+                print("Your stack is empty")
+            else:
+                hpointstack -= 1
+                data = arr[hpointstack - 1]
+                arr[hpointstack - 1] = None
+                print(data, "has been removed from the stack")
+
+        else: 
+            if hpointq == tpoint1:
+                print("Your queue is empty")
+            else:
+                data = arr[hpointq - 1]
+                arr[hpointq - 1] = None
+                hpointq += 1
+                print(data, "has been removed from the queue")
+
+    elif choice2 == 3: 
+        if choice == 1:  
+            print("Your stack has", hpointstack - 1, "items in it")
+        else:  
+            print("Your queue has", tpoint1 - hpointq, "items in it")
+
+    else:
+        print("Invalid input, please try again")
